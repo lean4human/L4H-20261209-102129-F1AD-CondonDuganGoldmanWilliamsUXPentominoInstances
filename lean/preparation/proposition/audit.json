@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative coordinates are allowed, which includes the pictured X with its center at the origin.",
+      "clause": "square-grid",
+      "conclusion": "The area of a finite board is its cardinality as a set of unit squares, so board.card measures the size used by the paper.",
+      "definitions": "Following §2.1, a cell is represented by the integer coordinates of its lower-left corner. Lean uses the product type ℤ × ℤ.",
+      "dependencies": "The frozen imports supply integer arithmetic, coordinatewise operations on products and finite sets.",
+      "hypotheses": "The lattice is unbounded in each coordinate. Finiteness is imposed on individual boards and shapes by Finset.",
+      "nonvacuity": "Both listed shapes are five-element subsets of this lattice and their displayed coordinate representatives belong to the domain.",
+      "quantifiers": "Each cell of a shape or board is a point of the full integer lattice, with both coordinates ranging independently over ℤ.",
+      "scope_and_credit": "The square-lattice coordinates follow the convention of Condon, Dugan, Goldman and Williams in §2.1, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-cell board is connected by a path of length zero. A board consisting of two cells meeting only at a corner is disconnected.",
+      "clause": "connected-boards",
+      "conclusion": "Exactly the nonempty finite edge-connected boards are admissible for the minimization defining each sequence.",
+      "definitions": "The four disjuncts express one horizontal or vertical unit step, and ReflTransGen forms the resulting finite-path relation.",
+      "dependencies": "Mathlib.Logic.Relation provides ReflTransGen. The upstream adjacency squareGrid.Adj has the same four disjuncts.",
+      "hypotheses": "A board must be a nonempty Finset, and every step of a connecting path requires both endpoints to belong to the board.",
+      "nonvacuity": "A rectangle of width 3N and height 3 is nonempty and edge-connected for every positive N.",
+      "quantifiers": "For each board and every pair of its cells, there must be a finite path of adjacent cells lying in that same board.",
+      "scope_and_credit": "The board condition implements the paper’s introduction on p. 1 and the minimum over polyominoes in §1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both shapes have five distinct cells and contain the origin. Each can be used as its own board at threshold one.",
+      "clause": "fixed-u-and-x",
+      "conclusion": "The two constants give the representatives of the glyphs on the left and right sides, respectively, in the final sentence of §10’s first paragraph.",
+      "definitions": "U has a horizontal bottom row of three cells with one cell above each end. X consists of the center and its four edge neighbors.",
+      "dependencies": "The upstream source defines U and X using the same finite sets and the same order of entries in the Lean literals.",
+      "hypotheses": "Each of these sets is finite, nonempty and edge-connected. An instance uses the displayed orientation and a translation.",
+      "nonvacuity": "All five cells of each representative fit in a 3 by 3 box. Shifting such boxes side by side inside one rectangle admits arbitrarily many copies.",
+      "quantifiers": "The conjecture fixes a pair of shapes for the entire sequence. The threshold N is the variable in the final equality.",
+      "scope_and_credit": "The U and X glyphs are those shown in Fig. 8, p. 10, and compared in the equality at §10, p. 34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty board yields zero instances. Overlap between copies is allowed because the test only checks containment of each translated shape.",
+      "clause": "translated-instances",
+      "conclusion": "Finset counts a translation vector once. A finite nonempty shape has no nonzero period, so distinct vectors give distinct translates.",
+      "definitions": "The candidate u − c aligns c to a board cell u. The filter retains precisely candidates with c + v in the board for every shape cell c.",
+      "dependencies": "Finset.biUnion, image and filter implement candidate generation, deduplication and containment. The upstream instances definition uses the same operations.",
+      "hypotheses": "The two shapes are nonempty, so any valid translation can be written u − c by choosing one shape cell c and taking its translated image u.",
+      "nonvacuity": "The zero translation passes the filter when the board is the chosen shape, giving at least one instance.",
+      "quantifiers": "For each board P and fixed shape p, the finite candidates v are tested against every cell c of p.",
+      "scope_and_credit": "The translation-only convention comes from §2.1, p. 4. The abstract states that copies may overlap.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 a five-cell copy gives area five, and containing any copy requires at least five cells. The final target begins at N = 1.",
+      "clause": "least-eligible-area",
+      "conclusion": "The eligible set is nonempty in ℕ, so sInf is attained and is a lower bound for the area of every eligible board.",
+      "definitions": "The set in sInf consists of exactly the cardinalities of polyomino boards with at least N distinct translation vectors.",
+      "dependencies": "Mathlib’s Nat lattice provides sInf and its minimum property on nonempty sets. Upstream a applies it to the same area predicate.",
+      "hypotheses": "The witness board satisfies IsPolyomino and the weak inequality N ≤ instances.card, allowing more than N copies.",
+      "nonvacuity": "Each of U and X fits in a 3 by 3 box. A connected 3N by 3 rectangle contains N such boxes with different anchors, giving an eligible area for every N ≥ 1.",
+      "quantifiers": "For each fixed p and positive N, an eligible natural-number area has an existential witness among all finite boards.",
+      "scope_and_credit": "Section 1, p. 3, defines (p,N)-dense boards and their size a_{p,N}. The target adopts that size definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 1 is included and yields two areas of five. N = 0 lies outside the index set of the source sequence.",
+      "clause": "universal-equality",
+      "conclusion": "The proposition gives a_U,N = a_X,N pointwise for the whole sequence. The proof supplies both inequalities.",
+      "definitions": "Each side is the smallest qualifying area for the indicated fixed shape, using the same board and instance definitions.",
+      "dependencies": "Figure 8 gives a_U,N ≤ a_X,N. Theorem 6.4 identifies the X optimum. The fixed same_minimum theorem proves equality for arbitrary positive N.",
+      "hypotheses": "Positivity of N is the sole premise. The board, translation and area conditions enter through the two minimumArea applications.",
+      "nonvacuity": "The rectangle construction for all N ≥ 1 gives an attained minimum on both sides, making each equality a comparison of actual board areas.",
+      "quantifiers": "For every natural N with 0 < N, Lean asserts the equality at that index. These indices are exactly the positive integers used in the paper.",
+      "scope_and_credit": "The four paper authors propose equality in §10, p. 34. At the supplied fixed TrureTuring revision, UXPentominoBounds.same_minimum supplies the complete Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d8518741a3f4f8aa003312e0a4531eccf18c3a344cabae7d7a4d37e11953449",
+  "repository": "lean4human/L4H-20261209-102129-F1AD-CondonDuganGoldmanWilliamsUXPentominoInstances",
+  "reviewer_operation": "site-review-YcFvcwLpbJyECsyiH3CbNj_w-M5gVHUn9_9cduI4A48",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2608.29231v1, §1 defines the sequence as the least area of a polyomino containing at least N translated copies for every positive integer N. Section 2.1 fixes orientation by translation-only equivalence, and the abstract allows overlaps. The glyphs in §10, p. 34, match the displayed U and X coordinates, as confirmed in Fig. 8. The frozen README states all of these conditions. The Lean finite sets, four-step path connectivity, candidate-difference translation search and natural infimum implement them. Each retained vector gives a copy and each valid vector appears among the differences, since the shapes are nonempty. If two vectors gave the same copy, their difference would be a period of a nonempty finite set, producing infinitely many cells by iteration unless the difference were zero. Both minima are attained because the 3N by 3 rectangle is eligible at every positive N. The final declaration asserts equality at all and exactly those thresholds. Figure 8 gives the U-at-most-X direction and Theorem 6.4 gives the X formula. The original equality is conjectural in this version and the fixed TrureTuring declaration proves the entire equality. The other proposals in §6.3, §9.1 and §10 have distinct statements.",
+  "source_digest": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d",
+  "target_id": "proposition"
+}

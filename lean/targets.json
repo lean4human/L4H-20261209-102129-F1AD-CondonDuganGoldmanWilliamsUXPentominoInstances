@@ -24,6 +24,30 @@
           "value": "若两序列相等，论文给出的 X 形公式 $N+2+\\lceil\\sqrt{8N-4}\\rceil$ 也适用于 U 形，由此补全论文中至多五格的多格骨牌实例序列公式。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 1 yields area five for both shapes. The target quantifies precisely over positive thresholds. Reflexive paths permit a one-cell polyomino, and five-cell shapes cannot fit on fewer than five board cells.",
+        "correspondence": {
+          "conclusion": "At each such N the least area for the U pentomino equals the least area for the X pentomino.",
+          "correspondence": "The four unit steps and their path closure implement edge connectivity. A filtered anchor satisfies exactly the required containment condition. Each admissible board contributes its cardinality to the set whose natural-number infimum is the paper’s minimum.",
+          "definitions": "Section 2.1 identifies cells by integer coordinate pairs and instances by translation. The Lean definitions specify finite edge-connected boards, both fixed shapes, translation anchors and minimum eligible cardinality.",
+          "hypotheses": "The only outer premise is N > 0. Each minimum ranges over nonempty finite boards connected by shared edges and containing at least N copies of the corresponding fixed shape.",
+          "reviewer": "site-review-YcFvcwLpbJyECsyiH3CbNj_w-M5gVHUn9_9cduI4A48",
+          "scope": "The target covers the full U/X conjecture of §10. Section 6.3’s L n-omino recurrence, Figure 26’s polyhexes and the following questions in §10 have separate source coordinates.",
+          "source_statement": "The last sentence of the first paragraph of §10, p. 34, displays equality of the U and X instance minima. Section 1, p. 3, indexes the sequences by all positive integers."
+        },
+        "dependencies": "The definitions use Mathlib finite sets, integer product operations, reflexive transitive closure and the natural-number infimum. The proof imports Target and the fixed TrureTuring UXPentominoBounds module, whose theorem uses LPolyominoSkippedSequence for the board, instance and area definitions.",
+        "domains": "Cells have coordinates in ℤ × ℤ. Shapes and boards are finite sets of these cells, translation vectors also lie in ℤ × ℤ, and areas and copy thresholds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "e0b548bd79df500b512be7839fd47c2354fdc8552ad4169eb4127db4d8175c47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d8518741a3f4f8aa003312e0a4531eccf18c3a344cabae7d7a4d37e11953449"
+        },
+        "nonvacuity": "Use a rectangle of width 3N and height 3. Each displayed shape fits in a 3 by 3 box, and the N consecutive boxes give N translations of either shape inside the connected rectangle. Thus both natural-number area sets are nonempty.",
+        "preparer": "site-publication-8a732e2250908bb1634c35ab264d6bf46cf20712",
+        "reviewer": "site-review-YcFvcwLpbJyECsyiH3CbNj_w-M5gVHUn9_9cduI4A48",
+        "source_sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d",
+        "target_digest": "295bbf721a21166957ba143b7894bc1d7753f307eb6cfd3c14dd40ead091e087"
+      },
       "source": {
         "authors": [
           "D. M. Condon",
@@ -37,7 +61,7 @@
         "revision": "8a732e2250908bb1634c35ab264d6bf46cf20712",
         "sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "295bbf721a21166957ba143b7894bc1d7753f307eb6cfd3c14dd40ead091e087"
     }
   }
