@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-102129-F1AD-CondonDuganGoldmanWilliamsUXPentominoInstances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The U and X pentominoes have the same instance sequence. For every integer $N\\ge 1$,\n\n$$\na_{U,N}=a_{X,N}.\n$$",
+          "title": "Condon–Dugan–Goldman–Williams conjecture on the U and X pentomino instance sequences",
+          "value": "The equality would extend the paper's formula $N+2+\\lceil\\sqrt{8N-4}\\rceil$ for X to the U pentomino, the last case of at most five cells without a formula in the paper."
+        },
+        "zh": {
+          "statement": "U 形与 X 形五格骨牌的实例序列相同。对每个整数 $N\\ge 1$，都有\n\n$$\na_{U,N}=a_{X,N}.\n$$",
+          "title": "Condon–Dugan–Goldman–Williams 关于 U 形与 X 形五格骨牌实例序列相等的猜想",
+          "value": "若两序列相等，论文给出的 X 形公式 $N+2+\\lceil\\sqrt{8N-4}\\rceil$ 也适用于 U 形，由此补全论文中至多五格的多格骨牌实例序列公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. M. Condon",
+          "Eli B. Dugan",
+          "Laney M. Goldman",
+          "Emily R. Williams"
+        ],
+        "locator": "arXiv:2608.29231v1, §10, first paragraph (p. 34), final sentence displaying the U and X shapes.",
+        "path": "README.md",
+        "prior_credit": "Condon, Dugan, Goldman and Williams posed the equality, obtained the comparison a_{U,N} ≤ a_{X,N} by the transformations in §3, Figure 8, and evaluated a_{X,N} in Theorem 6.4. TrureTuring records the full equality in UXPentominoBounds.same_minimum.",
+        "revision": "8a732e2250908bb1634c35ab264d6bf46cf20712",
+        "sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d"
+      },
+      "state": "preparing",
+      "target_digest": "295bbf721a21166957ba143b7894bc1d7753f307eb6cfd3c14dd40ead091e087"
+    }
+  }
 }
