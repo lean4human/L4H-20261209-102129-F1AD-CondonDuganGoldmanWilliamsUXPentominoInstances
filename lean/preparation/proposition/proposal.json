@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Identify unit square cells with points of $\\mathbb Z^2$.",
+      "id": "square-grid",
+      "lean_fragment": "abbrev UXPentomino.Cell := ℤ × ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polyomino is a nonempty finite set of cells connected by shared edges.",
+      "id": "connected-boards",
+      "lean_fragment": "def UXPentomino.Edge (p q : UXPentomino.Cell) : Prop :=\n  (p.1 + 1 = q.1 ∧ p.2 = q.2) ∨ (q.1 + 1 = p.1 ∧ p.2 = q.2) ∨\n  (p.2 + 1 = q.2 ∧ p.1 = q.1) ∨ (q.2 + 1 = p.2 ∧ p.1 = q.1)\n\ndef UXPentomino.IsPolyomino (board : Finset UXPentomino.Cell) : Prop :=\n  board.Nonempty ∧ ∀ p ∈ board, ∀ q ∈ board,\n    Relation.ReflTransGen\n      (fun u v => u ∈ board ∧ v ∈ board ∧ UXPentomino.Edge u v) p q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U=\\{(0,0),(-1,0),(1,0),(-1,1),(1,1)\\},\\qquad X=\\{(0,0),(-1,0),(1,0),(0,-1),(0,1)\\}.",
+      "id": "fixed-u-and-x",
+      "lean_fragment": "def UXPentomino.U : Finset UXPentomino.Cell := {(0, 0), (-1, 0), (-1, 1), (1, 0), (1, 1)}\n\ndef UXPentomino.X : Finset UXPentomino.Cell := {(0, 0), (-1, 0), (0, -1), (1, 0), (0, 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p\\in\\{U,X\\}$ and a board $P$, an instance is a translate $p+v\\subseteq P$ with $v\\in\\mathbb Z^2$. Count distinct translation vectors in the stated orientation. Instances may overlap.",
+      "id": "translated-instances",
+      "lean_fragment": "noncomputable def UXPentomino.instances (board shape : Finset UXPentomino.Cell) :\n    Finset UXPentomino.Cell := by\n  classical\n  exact (board.biUnion fun u => shape.image fun c => u - c).filter\n    fun v => ∀ c ∈ shape, c + v ∈ board",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\ge 1$, let $a_{p,N}$ be the least number of cells in a polyomino $P$ containing at least $N$ such instances.",
+      "id": "least-eligible-area",
+      "lean_fragment": "noncomputable def UXPentomino.minimumArea (shape : Finset UXPentomino.Cell) (N : ℕ) : ℕ :=\n  sInf {area : ℕ | ∃ board : Finset UXPentomino.Cell,\n    UXPentomino.IsPolyomino board ∧ N ≤ (UXPentomino.instances board shape).card ∧\n      board.card = area}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The U and X pentominoes have the same instance sequence. For every integer $N\\ge 1$,\n\n$$\na_{U,N}=a_{X,N}.\n$$",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N → UXPentomino.minimumArea UXPentomino.U N =\n    UXPentomino.minimumArea UXPentomino.X N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a732e2250908bb1634c35ab264d6bf46cf20712",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes equality of the exact minimum board areas at every positive threshold. The cited Lean theorem establishes both inequalities, using an area-preserving X-to-U transfer and a bound for U with matching X constructions.",
+      "credit": "D. M. Condon, Eli B. Dugan, Laney M. Goldman and Emily R. Williams pose the equality in Polyomino Density, arXiv:2608.29231v1, §10, p. 34. Their Figure 8 gives one inequality and Theorem 6.4 gives the X formula. TrureTuring proves the equality in UXPentominoBounds.same_minimum at 535a61d9363636db5c5fc9d172ae6101e76f057a.",
+      "motivation": "The U pentomino is the remaining shape of at most five cells whose instance sequence has no explicit formula in the paper. Equality with the X sequence extends Theorem 6.4’s formula to U.",
+      "statement": "The U and X pentominoes have the same instance sequence. For every integer $N\\ge 1$,\n\n$$\na_{U,N}=a_{X,N}.\n$$",
+      "title": "Condon–Dugan–Goldman–Williams conjecture on the U and X pentomino instance sequences"
+    },
+    "zh": {
+      "contribution": "冻结命题要求每个正整数阈值下两种形状的最小棋盘面积相等。所引 Lean 定理将 X 棋盘转为同面积的 U 棋盘，并将 U 的面积下界与 X 的可达构造结合，从而证明两个方向。",
+      "credit": "D. M. Condon、Eli B. Dugan、Laney M. Goldman 和 Emily R. Williams 在《Polyomino Density》arXiv:2608.29231v1 第 10 节第 34 页提出等式，在图 8 给出一个不等式，在定理 6.4 给出 X 形闭式。TrureTuring 在 535a61d9363636db5c5fc9d172ae6101e76f057a 的 UXPentominoBounds.same_minimum 中证明完整等式。",
+      "motivation": "U 形是该论文中至多五格的多格骨牌里唯一尚无实例序列闭式的形状。与 X 形序列相等会将定理 6.4 的公式推广至 U 形。",
+      "statement": "U 形与 X 形五格骨牌的实例序列相同。对每个整数 $N\\ge 1$，都有\n\n$$\na_{U,N}=a_{X,N}.\n$$",
+      "title": "Condon–Dugan–Goldman–Williams 关于 U 形与 X 形五格骨牌实例序列相等的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-102129-F1AD-CondonDuganGoldmanWilliamsUXPentominoInstances",
+  "review_scope": {
+    "boundary_cases": "N = 1 yields area five for both shapes. The target quantifies precisely over positive thresholds. Reflexive paths permit a one-cell polyomino, and five-cell shapes cannot fit on fewer than five board cells.",
+    "correspondence": {
+      "conclusion": "At each such N the least area for the U pentomino equals the least area for the X pentomino.",
+      "correspondence": "The four unit steps and their path closure implement edge connectivity. A filtered anchor satisfies exactly the required containment condition. Each admissible board contributes its cardinality to the set whose natural-number infimum is the paper’s minimum.",
+      "definitions": "Section 2.1 identifies cells by integer coordinate pairs and instances by translation. The Lean definitions specify finite edge-connected boards, both fixed shapes, translation anchors and minimum eligible cardinality.",
+      "hypotheses": "The only outer premise is N > 0. Each minimum ranges over nonempty finite boards connected by shared edges and containing at least N copies of the corresponding fixed shape.",
+      "reviewer": "site-review-YcFvcwLpbJyECsyiH3CbNj_w-M5gVHUn9_9cduI4A48",
+      "scope": "The target covers the full U/X conjecture of §10. Section 6.3’s L n-omino recurrence, Figure 26’s polyhexes and the following questions in §10 have separate source coordinates.",
+      "source_statement": "The last sentence of the first paragraph of §10, p. 34, displays equality of the U and X instance minima. Section 1, p. 3, indexes the sequences by all positive integers."
+    },
+    "dependencies": "The definitions use Mathlib finite sets, integer product operations, reflexive transitive closure and the natural-number infimum. The proof imports Target and the fixed TrureTuring UXPentominoBounds module, whose theorem uses LPolyominoSkippedSequence for the board, instance and area definitions.",
+    "domains": "Cells have coordinates in ℤ × ℤ. Shapes and boards are finite sets of these cells, translation vectors also lie in ℤ × ℤ, and areas and copy thresholds are natural numbers.",
+    "nonvacuity": "Use a rectangle of width 3N and height 3. Each displayed shape fits in a 3 by 3 box, and the N consecutive boxes give N translations of either shape inside the connected rectangle. Thus both natural-number area sets are nonempty.",
+    "preparer": "site-publication-8a732e2250908bb1634c35ab264d6bf46cf20712",
+    "reviewer": "site-review-YcFvcwLpbJyECsyiH3CbNj_w-M5gVHUn9_9cduI4A48",
+    "source_sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d",
+    "target_digest": "295bbf721a21166957ba143b7894bc1d7753f307eb6cfd3c14dd40ead091e087"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. M. Condon",
+      "Eli B. Dugan",
+      "Laney M. Goldman",
+      "Emily R. Williams"
+    ],
+    "locator": "arXiv:2608.29231v1, §10, first paragraph (p. 34), final sentence displaying the U and X shapes.",
+    "path": "README.md",
+    "prior_credit": "Condon, Dugan, Goldman and Williams posed the equality, obtained the comparison a_{U,N} ≤ a_{X,N} by the transformations in §3, Figure 8, and evaluated a_{X,N} in Theorem 6.4. TrureTuring records the full equality in UXPentominoBounds.same_minimum.",
+    "revision": "8a732e2250908bb1634c35ab264d6bf46cf20712",
+    "sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d"
+  },
+  "source_digest": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d",
+  "sources": {
+    "README.md": {
+      "sha256": "25ff67cb5ad6f09b4c058455fd62d692c15e0c5152543adc55610923746bb20d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Prod\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Data.Int.Basic\nimport Mathlib.Logic.Relation\nimport Mathlib.Order.Lattice.Nat\n\nabbrev UXPentomino.Cell := ℤ × ℤ\n\n/-- Edge adjacency of unit cells in the square lattice. -/\ndef UXPentomino.Edge (p q : UXPentomino.Cell) : Prop :=\n  (p.1 + 1 = q.1 ∧ p.2 = q.2) ∨ (q.1 + 1 = p.1 ∧ p.2 = q.2) ∨\n  (p.2 + 1 = q.2 ∧ p.1 = q.1) ∨ (q.2 + 1 = p.2 ∧ p.1 = q.1)\n\ndef UXPentomino.IsPolyomino (board : Finset UXPentomino.Cell) : Prop :=\n  board.Nonempty ∧ ∀ p ∈ board, ∀ q ∈ board,\n    Relation.ReflTransGen\n      (fun u v => u ∈ board ∧ v ∈ board ∧ UXPentomino.Edge u v) p q\n\n/-- Translation vectors placing every cell of the shape in the board.\nFor a nonempty shape, each such vector is a board cell minus a shape cell. -/\nnoncomputable def UXPentomino.instances (board shape : Finset UXPentomino.Cell) :\n    Finset UXPentomino.Cell := by\n  classical\n  exact (board.biUnion fun u => shape.image fun c => u - c).filter\n    fun v => ∀ c ∈ shape, c + v ∈ board\n\nnoncomputable def UXPentomino.minimumArea (shape : Finset UXPentomino.Cell) (N : ℕ) : ℕ :=\n  sInf {area : ℕ | ∃ board : Finset UXPentomino.Cell,\n    UXPentomino.IsPolyomino board ∧ N ≤ (UXPentomino.instances board shape).card ∧\n      board.card = area}\n\ndef UXPentomino.U : Finset UXPentomino.Cell := {(0, 0), (-1, 0), (-1, 1), (1, 0), (1, 1)}\n\ndef UXPentomino.X : Finset UXPentomino.Cell := {(0, 0), (-1, 0), (0, -1), (1, 0), (0, 1)}\n\n/-- Condon, Dugan, Goldman and Williams, Polyomino Density, §10, first paragraph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N → UXPentomino.minimumArea UXPentomino.U N =\n    UXPentomino.minimumArea UXPentomino.X N\n",
+    "state": "preparing",
+    "target_digest": "295bbf721a21166957ba143b7894bc1d7753f307eb6cfd3c14dd40ead091e087"
+  },
+  "target_id": "proposition"
+}
